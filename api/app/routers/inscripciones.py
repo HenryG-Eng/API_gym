@@ -6,6 +6,7 @@ from fastapi import APIRouter, HTTPException, Query, status
 from sqlmodel import Session, select
 
 from app.database import SessionDep
+from app.models import MetodoPago
 from app.models import (
     Inscripcion,
     InscripcionCreate,
@@ -85,6 +86,7 @@ def listar_inscripciones(
     session: SessionDep,
     activa: bool | None = None,
     plan_id: int | None = None,
+    metodo_pago: MetodoPago | None = None,
     offset: Annotated[int, Query(ge=0)] = 0,
     limit: Annotated[int, Query(ge=1, le=100)] = 20,
 ):
@@ -94,6 +96,8 @@ def listar_inscripciones(
         consulta = consulta.where(Inscripcion.activa == activa)
     if plan_id is not None:
         consulta = consulta.where(Inscripcion.plan_id == plan_id)
+    if metodo_pago is not None:
+       consulta = consulta.where(Inscripcion.metodo_pago == metodo_pago)
     return session.exec(consulta.offset(offset).limit(limit)).all()
 
 
