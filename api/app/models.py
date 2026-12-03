@@ -16,7 +16,7 @@ class MetodoPago(str, Enum):
     TRANSFERENCIA = "transferencia"
 
 
-# ---------- SOCIO ----------
+#SOCIOS
 class SocioBase(SQLModel):
     """Atributos comunes de un socio."""
 
@@ -51,7 +51,7 @@ class SocioPublic(SocioBase):
     id: int
 
 
-# ---------- PLAN ----------
+#PLANES
 class PlanBase(SQLModel):
     """Atributos comunes de un plan de membresía."""
 
@@ -79,7 +79,7 @@ class PlanPublic(PlanBase):
     id: int
 
 
-# ---------- INSCRIPCIÓN ----------
+#INSCRIPCIONES
 class InscripcionBase(SQLModel):
     """Atributos comunes de una inscripción."""
 
