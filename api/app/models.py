@@ -83,13 +83,13 @@ class PlanPublic(PlanBase):
 class InscripcionBase(SQLModel):
     """Atributos comunes de una inscripción."""
 
-    fecha_inicio: date
-    fecha_fin: date
+    fecha_inicio: date = Field(ge=date(2020, 1, 1))
+    fecha_fin: date = Field(ge=date(2020, 1, 1))
     monto_pagado: int = Field(ge=0, le=10_000_000)  # en COP
     metodo_pago: MetodoPago
     activa: bool = True
-    socio_id: int = Field(foreign_key="socio.id")
-    plan_id: int = Field(foreign_key="plan.id")
+    socio_id: int = Field(foreign_key="socio.id", gt=0)
+    plan_id: int = Field(foreign_key="plan.id", gt=0)
 
 
 class Inscripcion(InscripcionBase, table=True):
